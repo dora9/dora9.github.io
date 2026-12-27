@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-mood="starry">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>どらさん // Harmony Spatial Workspace</title>
+  <meta name="description" content="どらさん（@Always_sinya）の個人プロフィール＆28機種ガジェット図鑑。HarmonyOS 7のスーパーデバイス星環・平行視界（2画面見開き）・下部Dockをモチーフにした独自UIサイト。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='14' r='9' fill='none' stroke='%230a59f7' stroke-width='3.2'/%3E%3Crect x='10' y='26' width='12' height='2.6' rx='1.3' fill='%230a59f7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Spatial Horizon Wash + Concentric Star-Ring Watermark -->
+  <div class="ambient-horizon" aria-hidden="true">
+    <div class="ambient-starring"></div>
+  </div>
+
+  <!-- 1. HarmonyOS 7 Top Transparent System Status Strip -->
+  <header class="hos-statusbar">
+    <div class="status-left">
+      <span class="hos-ring-glyph">
+        <span class="ring-o" aria-hidden="true"></span>
+        <span>どらさん OS 7</span>
+      </span>
+      <span class="nearlink-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+          <circle cx="12" cy="19.5" r="1.5" fill="currentColor"></circle>
+        </svg>
+        <span>NearLink Ready</span>
+      </span>
+    </div>
+
+    <div class="status-right">
+      <!-- 3 Harmony Color Moods: Starry Blue / XMAGE Crimson / Qinghai Celadon -->
+      <div class="mood-picker" role="group" aria-label="アクセントカラー切替">
+        <button type="button" class="mood-dot is-active" data-set-mood="starry" title="星河ブルー" aria-label="星河ブルー" style="background:#0a59f7;"></button>
+        <button type="button" class="mood-dot" data-set-mood="crimson" title="瑞紅クリムゾン" aria-label="瑞紅クリムゾン" style="background:#d92b3a;"></button>
+        <button type="button" class="mood-dot" data-set-mood="celadon" title="青海セラドン" aria-label="青海セラドン" style="background:#0d8a7c;"></button>
+      </div>
+
+      <button type="button" id="themeToggleBtn" class="theme-switch-btn" aria-label="ライト・ダーク切替">
+        <span id="themeToggleIcon">☾</span>
+        <span id="themeToggleText">ダーク</span>
+      </button>
+
+      <span id="statusClock" class="status-clock">--:--</span>
+    </div>
+  </header>
+
+  <!-- 2. Spatial Desktop Stage (Switched via Bottom Harmony Dock) -->
+  <main class="hos-stage">
+    <!-- ==================== SPACE 1: HOME (星環プロフィール & スーパーデバイス) ==================== -->
+    <section id="view-home" class="workspace-view is-active" aria-labelledby="homeIdentityTitle">
+      <div class="home-deck">
+        <!-- Left: Star-Ring Identity Window -->
+        <article class="hos-window identity-window">
+          <div>
+            <div class="identity-head">
+              <button type="button" id="avatarZoomBtn" class="starring-avatar" title="クリックでアイコン全体を拡大" aria-label="どらさんのアイコンを拡大表示">
+                <img src="./avatar.jpg" alt="どらさんのアイコン" />
+              </button>
+              <div>
+                <h1 id="homeIdentityTitle" class="identity-name">どらさん</h1>
+                <p class="identity-sub">@Always_sinya ・ Mobile &amp; Audio Explorer</p>
+              </div>
+            </div>
+
+            <p class="identity-bio">
+              ガジェットオタクになってました。<br />
+              適当に好きなスマホ等着弾してます。
+            </p>
+          </div>
+
+          <!-- SNS Connection Tiles (X / Discord / Spotify) -->
+          <div>
+            <div class="connect-strip" style="margin-bottom:16px;">
+              <a href="https://x.com/Always_sinya" target="_blank" rel="noopener noreferrer" class="connect-tile" id="homeXTile">
+                <span class="connect-tile-left">
+                  <span class="connect-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </span>
+                  <span>
+                    <span class="connect-label">X (Twitter)</span>
+                    <span class="connect-id">@Always_sinya</span>
+                  </span>
+                </span>
+                <span style="font-size:13px;color:var(--ink-3);">↗</span>
+              </a>
+
+              <div class="connect-tile">
+                <a href="https://discordapp.com/users/291597670764642306" target="_blank" rel="noopener noreferrer" class="connect-tile-left" style="text-decoration:none;color:inherit;flex:1;" id="homeDiscordTile">
+                  <span class="connect-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                  </span>
+                  <span>
+                    <span class="connect-label">Discord</span>
+                    <span class="connect-id">291597670764642306</span>
+                  </span>
+                </a>
+                <button type="button" id="copyDiscordBtn" class="mini-action-btn" title="Discord IDをコピー">コピー</button>
+              </div>
+
+              <a href="https://open.spotify.com/user/dxotqwr7ec7f5lsgawf16kyme?si=5715e8dc8bcb4a2f" target="_blank" rel="noopener noreferrer" class="connect-tile" id="homeSpotifyTile">
+                <span class="connect-tile-left">
+                  <span class="connect-icon is-spotify" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                  </span>
+                  <span>
+                    <span class="connect-label">Spotify</span>
+                    <span class="connect-id">open.spotify.com</span>
+                  </span>
+                </span>
+                <span style="font-size:13px;color:var(--ink-3);">↗</span>
+              </a>
+            </div>
+
+            <div class="home-jump-row">
+              <button type="button" class="hos-btn is-accent" data-goto-space="devices">
+                <span>平行視界で端末図鑑を開く →</span>
+              </button>
+              <button type="button" class="hos-btn" data-goto-space="matrix">
+                <span>カメラ光学・年代シェルフ</span>
+              </button>
+              <button type="button" class="hos-btn" data-goto-space="notes">
+                <span>備忘録（ブログ）</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: HarmonyOS Signature "Super Device (スーパーデバイス星環)" Grouped by Manufacturer -->
+        <aside class="hos-window orbit-window" aria-label="メーカー別スーパーデバイス星環">
+          <div class="orbit-header">
+            <span class="orbit-title">スーパーデバイス星環（メーカー別）</span>
+            <span class="orbit-hint">メーカーをタップで一覧表示</span>
+          </div>
+
+          <div id="superOrbitStage" class="super-orbit-stage">
+            <div class="orbit-track-outer" aria-hidden="true"></div>
+            <div class="orbit-track-inner" aria-hidden="true"></div>
+
+            <div class="orbit-core">
+              <span class="orbit-core-name">どらさん</span>
+              <span id="orbitCoreCount" class="orbit-core-sub">13社・28台</span>
+            </div>
+            <div id="orbitNodesLayer"></div>
+          </div>
+
+          <div style="text-align:center;font-size:12px;color:var(--ink-3);">
+            内周：複数台メーカー ／ 外周：その他メーカー（タップで平行視界へ連携）
+          </div>
+        </aside>
+      </div>
+
+      <!-- Milestone Devices Strip -->
+      <div class="hos-window pickup-strip">
+        <div class="pickup-head">
+          <span style="font-size:13.5px;font-weight:750;">時代ごとの象徴的な端末</span>
+          <button type="button" class="mini-action-btn" data-goto-space="devices">全28機種を一覧 →</button>
+        </div>
+        <div class="pickup-scroll">
+          <button type="button" class="pickup-chip-card" data-pick-id="samurai-rei">
+            <div class="pickup-era">2016 ・ 国産SIMフリー</div>
+            <div class="pickup-model">SAMURAI 麗</div>
+            <div class="pickup-caption">フルメタル筐体の原点</div>
+          </button>
+          <button type="button" class="pickup-chip-card" data-pick-id="huawei-mate-40-pro">
+            <div class="pickup-era">2020 ・ 星環デザイン</div>
+            <div class="pickup-model">HUAWEI Mate 40 Pro</div>
+            <div class="pickup-caption">Kirin 9000 &amp; Space Ring</div>
+          </button>
+          <button type="button" class="pickup-chip-card" data-pick-id="huawei-mate-80-pro">
+            <div class="pickup-era">2025 ・ 純正鴻蒙フラッグシップ</div>
+            <div class="pickup-model">HUAWEI Mate 80 Pro</div>
+            <div class="pickup-caption">紅楓原色カメラ &amp; NearLink</div>
+          </button>
+          <button type="button" class="pickup-chip-card" data-pick-id="vivo-x-fold6">
+            <div class="pickup-era">2026 ・ 2億画素フォルダブル</div>
+            <div class="pickup-model">vivo X Fold6</div>
+            <div class="pickup-caption">ZEISS 200MP &amp; 外付けテレコン</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SPACE 2: PARALLEL VISION (平行視界 2ペイン端末図鑑) ==================== -->
+    <section id="view-devices" class="workspace-view" aria-label="平行視界 触った機種図鑑">
+      <div class="hos-window">
+        <div class="win-bar">
+          <div class="win-bar-title">
+            <span>平行視界 // 触った機種アーカイブ</span>
+          </div>
+          <div id="pvCountBadge" class="nearlink-badge">28台</div>
+        </div>
+
+        <div id="parallelContainer" class="parallel-window">
+          <!-- Left Master List -->
+          <div class="pv-master">
+            <div class="pv-controls">
+              <div class="pv-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+                <input type="search" id="pvSearchInput" placeholder="機種名・メーカー・チップ・光学で検索..." aria-label="機種検索" />
+              </div>
+
+              <!-- Form Factor Tabs -->
+              <div class="pv-pill-tabs" id="pvCatTabs">
+                <button type="button" class="pv-tab is-active" data-pv-cat="all">すべて</button>
+                <button type="button" class="pv-tab" data-pv-cat="スマホ">スマホ</button>
+                <button type="button" class="pv-tab" data-pv-cat="折りたたみ">折りたたみ</button>
+                <button type="button" class="pv-tab" data-pv-cat="タブレット">タブレット</button>
+                <button type="button" class="pv-tab" data-pv-cat="オーディオ">オーディオ</button>
+              </div>
+
+              <!-- Region Tabs -->
+              <div class="pv-pill-tabs" id="pvRegTabs">
+                <button type="button" class="pv-tab is-active" data-pv-reg="all">全地域</button>
+                <button type="button" class="pv-tab" data-pv-reg="日版">日版</button>
+                <button type="button" class="pv-tab" data-pv-reg="中国版">中国版</button>
+                <button type="button" class="pv-tab" data-pv-reg="韓版">韓版</button>
+                <button type="button" class="pv-tab" data-pv-reg="overseas">海外版まとめ</button>
+              </div>
+
+              <div id="pvActiveBrandRow" style="display:none;align-items:center;justify-content:space-between;font-size:12px;padding:4px 8px;border-radius:10px;background:var(--accent-soft);color:var(--accent-strong);">
+                <span id="pvActiveBrandText"></span>
+                <button type="button" id="pvClearBrandBtn" style="border:none;background:transparent;color:inherit;font-weight:700;cursor:pointer;">解除 ✕</button>
+              </div>
+            </div>
+
+            <div id="pvDeviceList" class="pv-list" role="listbox" aria-label="端末リスト"></div>
+          </div>
+
+          <!-- Right Detail Inspector Stage -->
+          <div id="pvDetailPane" class="pv-detail">
+            <button type="button" id="pvMobileBackBtn" class="hos-btn pv-mobile-back">← 端末リストに戻る</button>
+            <div id="pvDetailContent"></div>
+            <div class="detail-nav-row">
+              <button type="button" id="pvPrevBtn" class="hos-btn">← 前の端末</button>
+              <span id="pvIndexIndicator" style="font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;">1 / 28</span>
+              <button type="button" id="pvNextBtn" class="hos-btn">次の端末 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SPACE 3: CAMERA OPTICS & YEAR SHELF (年代・光学系譜) ==================== -->
+    <section id="view-matrix" class="workspace-view" aria-label="カメラ光学と年代系譜シェルフ">
+      <div class="hos-window matrix-window">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;">
+          <div>
+            <h2 style="margin:0;font-size:1.35rem;font-weight:800;">年代×カメラ協業シェルフ（2016 – 2026）</h2>
+            <p style="margin:4px 0 0;font-size:13px;color:var(--ink-2);">
+              下のレンズボタンを押すと、該当するカメラ協業ブランドやリージョンの端末が棚の上でハイライトされます。端末バッジを押すと平行視界で開きます。
+            </p>
+          </div>
+        </div>
+
+        <div class="lens-bar" id="matrixLensBar">
+          <button type="button" class="lens-chip is-active" data-lens="all">すべて点灯</button>
+          <button type="button" class="lens-chip" data-lens="optics:Leica">Leica 協業 (5)</button>
+          <button type="button" class="lens-chip" data-lens="optics:ZEISS">ZEISS 協業 (4)</button>
+          <button type="button" class="lens-chip" data-lens="optics:Hasselblad">Hasselblad 協業 (2)</button>
+          <button type="button" class="lens-chip" data-lens="optics:XMAGE">HUAWEI XMAGE (2)</button>
+          <button type="button" class="lens-chip" data-lens="optics:Studio Harcourt">Studio Harcourt (1)</button>
+          <button type="button" class="lens-chip" data-lens="region:中国版">中国版 (11)</button>
+          <button type="button" class="lens-chip" data-lens="region:韓版">韓版 (1)</button>
+          <button type="button" class="lens-chip" data-lens="region:日版">日版 (16)</button>
+        </div>
+
+        <div id="matrixShelfContainer" class="shelf-rows"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SPACE 4: HARMONY NOTES BLOG (備忘録 平行視界ブログ) ==================== -->
+    <section id="view-notes" class="workspace-view" aria-label="備忘録ブログ">
+      <div class="hos-window">
+        <div class="win-bar">
+          <div class="win-bar-title">
+            <span>鴻蒙備忘録 // サイト内ブログ（準備中）</span>
+          </div>
+          <button type="button" id="newNoteDraftBtn" class="mini-action-btn">＋ 新規メモ試作・JSON出力</button>
+        </div>
+
+        <div class="notes-window">
+          <aside class="notes-sidebar">
+            <div id="notesListWrap"></div>
+            <div style="font-size:12px;color:var(--ink-3);line-height:1.6;">
+              将来ブログ記事を書くときは <code>data/posts.json</code> に追記するだけで、この備忘録ビューに記事が並びます。
+            </div>
+          </aside>
+
+          <article id="notesPaperPane" class="notes-paper"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. HarmonyOS 7 Bottom Floating App Dock (Dockバー) -->
+  <div class="hos-dock-wrap">
+    <nav class="hos-dock" aria-label="Harmony Dock ナビゲーション">
+      <button type="button" class="dock-item is-active" data-dock="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="11" r="7"></circle>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+        </svg>
+        <span class="dock-label">ホーム</span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <button type="button" class="dock-item" data-dock="devices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+          <line x1="11" y1="4" x2="11" y2="20"></line>
+        </svg>
+        <span class="dock-label">平行視界 図鑑</span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <button type="button" class="dock-item" data-dock="matrix">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="3.5"></circle>
+        </svg>
+        <span class="dock-label">年代・光学</span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <button type="button" class="dock-item" data-dock="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="16" y2="13"></line>
+          <line x1="8" y1="17" x2="13" y2="17"></line>
+        </svg>
+        <span class="dock-label">備忘録</span>
+        <span class="dock-dot"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Avatar Full-View Lightbox -->
+  <div id="avatarLightbox" class="avatar-lightbox" role="dialog" aria-modal="true" aria-label="アイコン拡大表示">
+    <div class="avatar-lightbox-card">
+      <img src="./avatar.jpg" alt="どらさんのアイコン（全体）" />
+      <button type="button" id="closeAvatarLightboxBtn" class="hos-btn">閉じる ✕</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="hosToast" class="hos-toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

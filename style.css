@@ -1,0 +1,1449 @@
+/* ==========================================================================
+   DORASAN // HARMONY SPATIAL WORKSPACE 7.0
+   Original OS-Style Architecture:
+   - Top Transparent System Status Bar
+   - Bottom Floating Squircle App Dock
+   - Super Device Star-Ring Orbit (スーパーデバイス星環)
+   - Parallel Vision Split-Screen Explorer (平行視界 2ペイン図鑑 & 備忘録)
+   - Camera Optics & Year Shelf Matrix
+   ========================================================================== */
+
+:root {
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  --r-window: 28px;
+  --r-panel: 22px;
+  --r-item: 16px;
+  --r-squircle: 18px;
+  --r-pill: 999px;
+
+  /* Porcelain Daylight (HarmonyOS 7 Light) */
+  --bg-canvas: #edf1f7;
+  --surface-window: rgba(255, 255, 255, 0.72);
+  --surface-pane: rgba(255, 255, 255, 0.56);
+  --surface-card: rgba(255, 255, 255, 0.82);
+  --surface-subtle: rgba(15, 23, 42, 0.048);
+  --surface-subtle-hover: rgba(15, 23, 42, 0.085);
+  --surface-dock: rgba(255, 255, 255, 0.76);
+
+  --ink-1: #101828;
+  --ink-2: #475467;
+  --ink-3: #667085;
+
+  --rim-light: rgba(255, 255, 255, 0.82);
+  --line-soft: rgba(15, 23, 42, 0.075);
+  --inset-sheen: inset 0 1px 0.5px rgba(255, 255, 255, 0.94);
+  --shadow-window: 0 20px 50px -16px rgba(15, 23, 42, 0.10), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+  --shadow-dock: 0 18px 42px -10px rgba(15, 23, 42, 0.16), 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+  --point-glow: rgba(255, 255, 255, 0.68);
+
+  /* Default Mood: Starry Blue (星河ブルー) */
+  --accent: #0a59f7;
+  --accent-soft: rgba(10, 89, 247, 0.11);
+  --accent-strong: #0848cc;
+  --wash-a: rgba(10, 89, 247, 0.16);
+  --wash-b: rgba(14, 165, 233, 0.14);
+  --wash-c: rgba(148, 163, 184, 0.14);
+}
+
+/* Mood 2: XMAGE Maple Crimson (瑞紅クリムゾン) */
+html[data-mood="crimson"] {
+  --accent: #d92b3a;
+  --accent-soft: rgba(217, 43, 58, 0.11);
+  --accent-strong: #b81f2d;
+  --bg-canvas: #f4f1f2;
+  --wash-a: rgba(217, 43, 58, 0.14);
+  --wash-b: rgba(234, 88, 12, 0.11);
+  --wash-c: rgba(148, 163, 184, 0.12);
+}
+
+/* Mood 3: Qinghai Celadon (青海セラドン) */
+html[data-mood="celadon"] {
+  --accent: #0d8a7c;
+  --accent-soft: rgba(13, 138, 124, 0.12);
+  --accent-strong: #0a6e63;
+  --bg-canvas: #ecf4f3;
+  --wash-a: rgba(13, 148, 136, 0.16);
+  --wash-b: rgba(2, 132, 199, 0.13);
+  --wash-c: rgba(45, 212, 191, 0.11);
+}
+
+/* Star-Ring Obsidian Dark Theme (No purple-on-dark!) */
+html[data-theme="dark"] {
+  --bg-canvas: #0b0f17;
+  --surface-window: rgba(20, 27, 39, 0.76);
+  --surface-pane: rgba(15, 21, 31, 0.62);
+  --surface-card: rgba(28, 37, 53, 0.78);
+  --surface-subtle: rgba(255, 255, 255, 0.06);
+  --surface-subtle-hover: rgba(255, 255, 255, 0.11);
+  --surface-dock: rgba(18, 24, 36, 0.82);
+
+  --ink-1: #f1f5f9;
+  --ink-2: #cbd5e1;
+  --ink-3: #94a3b8;
+
+  --rim-light: rgba(255, 255, 255, 0.11);
+  --line-soft: rgba(255, 255, 255, 0.08);
+  --inset-sheen: inset 0 1px 0.5px rgba(255, 255, 255, 0.15);
+  --shadow-window: 0 24px 56px -16px rgba(0, 0, 0, 0.62);
+  --shadow-dock: 0 22px 48px -10px rgba(0, 0, 0, 0.72);
+  --point-glow: rgba(255, 255, 255, 0.09);
+
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  --accent-strong: #60a5fa;
+  --wash-a: rgba(10, 89, 247, 0.22);
+  --wash-b: rgba(14, 165, 233, 0.15);
+  --wash-c: rgba(30, 41, 59, 0.35);
+}
+
+html[data-theme="dark"][data-mood="crimson"] {
+  --bg-canvas: #110d0f;
+  --surface-window: rgba(28, 22, 25, 0.78);
+  --surface-pane: rgba(20, 16, 18, 0.64);
+  --surface-card: rgba(38, 30, 33, 0.80);
+  --surface-dock: rgba(24, 19, 22, 0.84);
+  --accent: #f43f5e;
+  --accent-soft: rgba(244, 63, 94, 0.18);
+  --accent-strong: #fda4af;
+  --wash-a: rgba(217, 43, 58, 0.20);
+  --wash-b: rgba(234, 88, 12, 0.13);
+}
+
+html[data-theme="dark"][data-mood="celadon"] {
+  --bg-canvas: #081214;
+  --surface-window: rgba(16, 29, 32, 0.78);
+  --surface-pane: rgba(12, 22, 25, 0.64);
+  --surface-card: rgba(22, 40, 44, 0.80);
+  --surface-dock: rgba(14, 26, 29, 0.84);
+  --accent: #14b8a6;
+  --accent-soft: rgba(20, 184, 166, 0.18);
+  --accent-strong: #5eead4;
+  --wash-a: rgba(13, 148, 136, 0.22);
+  --wash-b: rgba(2, 132, 199, 0.16);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-1);
+  font-family: "HarmonyOS Sans", "HarmonyOS Sans JP", "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.4s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+/* Spatial Horizon Ambient Field */
+.ambient-horizon {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(65% 55% at 15% 12%, var(--wash-a), transparent 70%),
+    radial-gradient(60% 50% at 86% 18%, var(--wash-b), transparent 72%),
+    radial-gradient(70% 55% at 50% 92%, var(--wash-c), transparent 75%);
+}
+
+/* Subtle Giant Concentric Star-Ring Watermark in Background */
+.ambient-starring {
+  position: absolute;
+  right: -140px;
+  top: -120px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  border: 1px solid var(--line-soft);
+  opacity: 0.55;
+}
+
+.ambient-starring::before {
+  content: "";
+  position: absolute;
+  inset: 68px;
+  border-radius: 50%;
+  border: 1px dashed var(--line-soft);
+}
+
+/* ==========================================================================
+   1. HarmonyOS 7 Top System Status Bar
+   ========================================================================== */
+.hos-statusbar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 22px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.status-left,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hos-ring-glyph {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-1);
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.ring-o {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+}
+
+.ring-o::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 3px 1px;
+  border-radius: 50%;
+  border: 2.2px solid var(--accent);
+}
+
+.ring-o::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 0;
+  height: 1.8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.nearlink-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--surface-subtle);
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.mood-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-subtle);
+}
+
+.mood-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s var(--spring), box-shadow 0.2s;
+}
+
+.mood-dot:hover {
+  transform: scale(1.15);
+}
+
+.mood-dot.is-active {
+  box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent);
+}
+
+.theme-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-subtle);
+  color: var(--ink-1);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.theme-switch-btn:hover {
+  background: var(--surface-subtle-hover);
+}
+
+.status-clock {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-1);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   2. Spatial Workspace Stage & Windows (沉浸光感・点光源)
+   ========================================================================== */
+.hos-stage {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px 116px;
+}
+
+.workspace-view {
+  display: none;
+  animation: stageEnter 0.38s var(--spring);
+}
+
+.workspace-view.is-active {
+  display: block;
+}
+
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hos-window {
+  position: relative;
+  border-radius: var(--r-window);
+  background: var(--surface-window);
+  border: 1px solid var(--rim-light);
+  box-shadow: var(--inset-sheen), var(--shadow-window);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  overflow: hidden;
+}
+
+.hos-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--px, 50%) var(--py, 0%), var(--point-glow), transparent 72%);
+  transition: opacity 0.35s ease;
+}
+
+.hos-window:hover::after {
+  opacity: 1;
+}
+
+/* Window Titlebar (HarmonyOS Tablet/PC Window Controls) */
+.win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.win-bar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ink-1);
+}
+
+.win-handle-pill {
+  width: 36px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line-soft);
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   VIEW 1: HOME — Star-Ring Identity + Super Device Orbit (スーパーデバイス星環)
+   ========================================================================== */
+.home-deck {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.identity-window {
+  padding: 34px 34px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+}
+
+.identity-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Mate Star-Ring Photo Avatar */
+.starring-avatar {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--surface-card);
+  border: 1.5px solid var(--rim-light);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 10px 22px -6px rgba(0, 0, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: transform 0.26s var(--spring), box-shadow 0.26s;
+}
+
+.starring-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 5px var(--accent-soft), 0 12px 26px -6px rgba(0, 0, 0, 0.22);
+}
+
+.starring-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  display: block;
+  background: #ffffff;
+}
+
+.identity-name {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.identity-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.identity-bio {
+  margin: 18px 0 0;
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--ink-2);
+}
+
+/* SNS Connection Capsules (X / Discord / Spotify) */
+.connect-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.connect-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 15px;
+  border-radius: var(--r-panel);
+  background: var(--surface-card);
+  border: 1px solid var(--line-soft);
+  text-decoration: none;
+  color: var(--ink-1);
+  transition: transform 0.25s var(--spring), background-color 0.2s;
+}
+
+.connect-tile:hover {
+  transform: translateY(-2px);
+}
+
+.connect-tile-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.connect-tile-left > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.connect-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.connect-icon.is-spotify {
+  background: rgba(29, 185, 84, 0.14);
+  color: #1db954;
+}
+
+.connect-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.connect-label {
+  font-size: 13.5px;
+  font-weight: 750;
+  display: block;
+}
+
+.connect-id {
+  font-size: 12px;
+  color: var(--ink-3);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-action-btn {
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mini-action-btn:hover {
+  background: var(--surface-subtle-hover);
+  color: var(--ink-1);
+}
+
+.home-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hos-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-card);
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.24s var(--spring), background-color 0.2s;
+}
+
+.hos-btn:hover {
+  transform: translateY(-2px);
+}
+
+.hos-btn.is-accent {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Super Device Star-Ring Orbit Window (メーカー別スーパーデバイス星環) */
+.orbit-window {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 446px;
+}
+
+.orbit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.orbit-title {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ink-1);
+}
+
+.orbit-hint {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.super-orbit-stage {
+  position: relative;
+  width: 100%;
+  height: 368px;
+  margin: 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#orbitNodesLayer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Concentric Harmony Orbit Rings (Elliptical responsive tracks) */
+.orbit-track-outer,
+.orbit-track-inner {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-track-outer {
+  width: 77%;
+  height: 83%;
+  border: 1px dashed var(--line-soft);
+}
+
+.orbit-track-inner {
+  width: 46%;
+  height: 47%;
+  border: 1px solid var(--line-soft);
+}
+
+/* Central User Core Bubble */
+.orbit-core {
+  position: relative;
+  z-index: 3;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 8px var(--accent-soft), 0 12px 26px -6px rgba(10, 89, 247, 0.38);
+  text-align: center;
+}
+
+.orbit-core-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.orbit-core-sub {
+  font-size: 12px;
+  opacity: 0.88;
+}
+
+/* Orbiting Manufacturer Bubbles */
+.orbit-node {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rim-light);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-window);
+  color: var(--ink-1);
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: transform 0.26s var(--spring), background-color 0.2s, color 0.2s, box-shadow 0.25s;
+}
+
+.orbit-node.is-inner {
+  padding: 6px 11px;
+}
+
+.orbit-node:hover {
+  z-index: 6;
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.orbit-node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.orbit-node-label {
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.orbit-node-count {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Featured Pick Strip below Home Deck */
+.pickup-strip {
+  margin-top: 18px;
+  padding: 20px 24px;
+}
+
+.pickup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.pickup-scroll {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.pickup-chip-card {
+  padding: 14px 16px;
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-card);
+  text-align: left;
+  font-family: inherit;
+  color: var(--ink-1);
+  cursor: pointer;
+  transition: transform 0.25s var(--spring), background-color 0.2s;
+}
+
+.pickup-chip-card:hover {
+  transform: translateY(-3px);
+}
+
+.pickup-era {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.pickup-model {
+  margin: 4px 0 2px;
+  font-size: 14.5px;
+  font-weight: 750;
+}
+
+.pickup-caption {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ==========================================================================
+   VIEW 2: PARALLEL VISION (平行視界 2ペイン端末図鑑)
+   ========================================================================== */
+.parallel-window {
+  display: grid;
+  grid-template-columns: 370px 1fr;
+  min-height: 620px;
+}
+
+/* Left Master Pane */
+.pv-master {
+  border-right: 1px solid var(--line-soft);
+  background: var(--surface-pane);
+  display: flex;
+  flex-direction: column;
+  max-height: 74vh;
+}
+
+.pv-controls {
+  padding: 16px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pv-search {
+  position: relative;
+}
+
+.pv-search input {
+  width: 100%;
+  padding: 9px 12px 9px 34px;
+  border-radius: var(--r-item);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-card);
+  color: var(--ink-1);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.pv-search input:focus {
+  border-color: var(--accent);
+}
+
+.pv-search svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--ink-3);
+}
+
+.pv-pill-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pv-tab {
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-soft);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pv-tab.is-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.pv-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pv-item {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: var(--r-item);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-1);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background-color 0.18s;
+}
+
+.pv-item:hover {
+  background: var(--surface-subtle);
+}
+
+.pv-item.is-selected {
+  background: var(--surface-card);
+  border-color: var(--line-soft);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+}
+
+.pv-item-main {
+  min-width: 0;
+}
+
+.pv-item-brand {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pv-item-name {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ink-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.region-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+}
+
+.region-tag[data-reg="日版"] {
+  background: rgba(14, 165, 233, 0.13);
+  color: #0284c7;
+}
+html[data-theme="dark"] .region-tag[data-reg="日版"] {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+.region-tag[data-reg="中国版"] {
+  background: rgba(225, 29, 72, 0.12);
+  color: #be123c;
+}
+html[data-theme="dark"] .region-tag[data-reg="中国版"] {
+  background: rgba(251, 113, 133, 0.16);
+  color: #fda4af;
+}
+
+.region-tag[data-reg="韓版"] {
+  background: rgba(13, 148, 136, 0.13);
+  color: #0f766e;
+}
+html[data-theme="dark"] .region-tag[data-reg="韓版"] {
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+}
+
+/* Right Detail Stage (Hardware Silhouette + XMAGE/Optics Card) */
+.pv-detail {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.pv-mobile-back {
+  display: none;
+}
+
+.detail-stage-top {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 26px;
+  align-items: center;
+}
+
+/* Morphing Hardware Silhouette Frame */
+.silhouette-pod {
+  height: 196px;
+  border-radius: var(--r-panel);
+  background: radial-gradient(circle at 50% 35%, var(--accent-soft), transparent 72%), var(--surface-subtle);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.silhouette-pod svg {
+  width: 132px;
+  height: 156px;
+  color: var(--ink-1);
+  transition: transform 0.35s var(--spring);
+}
+
+.silhouette-pod:hover svg {
+  transform: scale(1.04);
+}
+
+.optics-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.detail-title {
+  margin: 8px 0 4px;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
+.detail-rawname {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.detail-highlight {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.detail-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.spec-box {
+  padding: 13px 15px;
+  border-radius: var(--r-item);
+  background: var(--surface-card);
+  border: 1px solid var(--line-soft);
+}
+
+.spec-box-k {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.spec-box-v {
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.dorasan-memo {
+  padding: 16px 18px;
+  border-radius: var(--r-panel);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-soft);
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.detail-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   VIEW 3: CAMERA OPTICS & YEAR SHELF MATRIX (年代・光学系譜シェルフ)
+   ========================================================================== */
+.matrix-window {
+  padding: 26px 28px;
+}
+
+.lens-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0 22px;
+}
+
+.lens-chip {
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-card);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s var(--spring), background-color 0.2s, color 0.2s;
+}
+
+.lens-chip.is-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.shelf-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shelf-row {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: var(--r-panel);
+  background: var(--surface-pane);
+  border: 1px solid var(--line-soft);
+}
+
+.shelf-year {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.shelf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: var(--r-item);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-card);
+  color: var(--ink-1);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.25s, transform 0.22s var(--spring), box-shadow 0.2s;
+}
+
+.hw-badge:hover {
+  transform: translateY(-2px);
+}
+
+.hw-badge.is-dimmed {
+  opacity: 0.24;
+}
+
+.hw-badge.is-lit {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.hw-optics-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+/* ==========================================================================
+   VIEW 4: HARMONY NOTES BLOG (備忘録 平行視界ノート)
+   ========================================================================== */
+.notes-window {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  min-height: 540px;
+}
+
+.notes-sidebar {
+  border-right: 1px solid var(--line-soft);
+  background: var(--surface-pane);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.notes-entry-btn {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: var(--r-item);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-card);
+  color: var(--ink-1);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.notes-entry-btn.is-active {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.notes-paper {
+  padding: 32px 36px;
+  max-width: 72ch;
+}
+
+.notes-paper h2 {
+  margin: 8px 0 18px;
+  font-size: 1.55rem;
+  line-height: 1.35;
+}
+
+.notes-paper p {
+  margin: 0 0 14px;
+  color: var(--ink-2);
+  line-height: 1.82;
+}
+
+.notes-paper h3 {
+  margin: 22px 0 8px;
+  font-size: 1.08rem;
+  color: var(--ink-1);
+}
+
+/* ==========================================================================
+   3. HarmonyOS 7 Bottom Floating Squircle App Dock (Dockバー)
+   ========================================================================== */
+.hos-dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 70;
+  display: flex;
+  justify-content: center;
+  padding: 0 14px;
+  pointer-events: none;
+}
+
+.hos-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 26px;
+  background: var(--surface-dock);
+  border: 1px solid var(--rim-light);
+  box-shadow: var(--inset-sheen), var(--shadow-dock);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+
+.dock-item {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 7px 14px 9px;
+  border-radius: var(--r-squircle);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.25s var(--spring), background-color 0.2s, color 0.2s;
+}
+
+.dock-item:hover {
+  transform: translateY(-4px);
+  color: var(--ink-1);
+  background: var(--surface-subtle);
+}
+
+.dock-item.is-active {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.dock-item svg {
+  width: 21px;
+  height: 21px;
+}
+
+.dock-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dock-dot {
+  position: absolute;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.dock-item.is-active .dock-dot {
+  opacity: 1;
+}
+
+/* Capsule Toast */
+.hos-toast {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translate(-50%, -12px);
+  z-index: 95;
+  padding: 9px 18px;
+  border-radius: var(--r-pill);
+  background: var(--surface-dock);
+  border: 1px solid var(--rim-light);
+  box-shadow: var(--shadow-dock);
+  backdrop-filter: blur(20px);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s, transform 0.28s var(--spring);
+}
+
+.hos-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Avatar Full-Image Lightbox */
+.avatar-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 12, 20, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s var(--ease-out);
+}
+
+.avatar-lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.avatar-lightbox-card {
+  max-width: min(760px, 94vw);
+  padding: 16px;
+  border-radius: var(--r-window);
+  background: var(--surface-window);
+  border: 1px solid var(--rim-light);
+  box-shadow: var(--shadow-dock);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-lightbox-card img {
+  max-width: 100%;
+  max-height: 72vh;
+  border-radius: var(--r-item);
+  display: block;
+}
+
+/* ==========================================================================
+   Responsive Mobile / Narrow Viewports
+   ========================================================================== */
+@media (max-width: 920px) {
+  .home-deck {
+    grid-template-columns: 1fr;
+  }
+
+  .pickup-scroll {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .parallel-window {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .parallel-window.mobile-detail-open .pv-master {
+    display: none;
+  }
+
+  .parallel-window:not(.mobile-detail-open) .pv-detail {
+    display: none;
+  }
+
+  .pv-master {
+    border-right: none;
+    max-height: none;
+  }
+
+  .pv-mobile-back {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+
+  .notes-window {
+    grid-template-columns: 1fr;
+  }
+
+  .notes-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--line-soft);
+  }
+}
+
+@media (max-width: 600px) {
+  .nearlink-badge {
+    display: none;
+  }
+
+  .identity-window {
+    padding: 24px 20px;
+  }
+
+  .connect-strip,
+  .detail-specs-grid,
+  .pickup-scroll {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-stage-top {
+    grid-template-columns: 1fr;
+  }
+
+  .shelf-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .dock-item {
+    padding: 7px 10px 9px;
+  }
+}
