@@ -333,15 +333,19 @@
     listEl.innerHTML = list.map((d) => {
       const color = BRAND_COLORS[d.brand] || "#0a59f7";
       const active = d.id === state.selectedDeviceId;
+      const imgSrc = d.image || `./images/devices/${d.id}.webp`;
       return `
         <button type="button" class="pv-item ${active ? "is-selected" : ""}" data-select-id="${esc(d.id)}" role="option" aria-selected="${active}">
-          <div class="pv-item-main">
-            <div class="pv-item-brand">
-              <span style="width:7px;height:7px;border-radius:50%;background:${color};display:inline-block;"></span>
-              <span>${esc(d.brand)} ・ ${d.year}</span>
-              ${d.optics ? `<span style="color:var(--accent-strong);">・${esc(d.optics)}</span>` : ""}
+          <div class="pv-item-left">
+            <img class="pv-item-thumb" src="${esc(imgSrc)}" alt="" loading="lazy" />
+            <div class="pv-item-main">
+              <div class="pv-item-brand">
+                <span style="width:7px;height:7px;border-radius:50%;background:${color};display:inline-block;"></span>
+                <span>${esc(d.brand)} ・ ${d.year}</span>
+                ${d.optics ? `<span style="color:var(--accent-strong);">・${esc(d.optics)}</span>` : ""}
+              </div>
+              <div class="pv-item-name">${esc(d.name)}</div>
             </div>
-            <div class="pv-item-name">${esc(d.name)}</div>
           </div>
           <span class="region-tag" data-reg="${esc(d.region)}">${esc(d.region)}</span>
         </button>
@@ -356,13 +360,14 @@
     const idx = list.findIndex((d) => d.id === state.selectedDeviceId);
     if (idx === -1) return;
     const d = list[idx];
+    const imgSrc = d.image || `./images/devices/${d.id}.webp`;
 
     document.getElementById("pvIndexIndicator").textContent = `${idx + 1} / ${list.length}`;
 
     document.getElementById("pvDetailContent").innerHTML = `
       <div class="detail-stage-top">
-        <div class="silhouette-pod" aria-hidden="true">
-          ${renderHardwareSvg(d)}
+        <div class="silhouette-pod" data-zoom-src="${esc(imgSrc)}" data-zoom-alt="${esc(d.name)}" title="タップで実機写真を拡大">
+          <img class="device-real-photo" src="${esc(imgSrc)}" alt="${esc(d.name)}" />
         </div>
         <div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
@@ -395,6 +400,16 @@
         <strong style="color:var(--ink-1);">メモ：</strong> ${esc(d.note)}
       </div>
     `;
+
+    // Graceful fallback to SVG silhouette if a future device lacks an image file
+    const pod = document.querySelector("#pvDetailContent .silhouette-pod");
+    const imgEl = pod?.querySelector("img.device-real-photo");
+    if (imgEl) {
+      imgEl.addEventListener("error", () => {
+        pod.removeAttribute("data-zoom-src");
+        pod.innerHTML = renderHardwareSvg(d);
+      }, { once: true });
+    }
   }
 
   // Space 3: Year × Camera Optics Shelf Matrix
@@ -417,10 +432,10 @@
       const badges = items.map((d) => {
         const hit = matchesLens(d);
         const cls = lens === "all" ? "" : (hit ? "is-lit" : "is-dimmed");
-        const color = BRAND_COLORS[d.brand] || "#0a59f7";
+        const imgSrc = d.image || `./images/devices/${d.id}.webp`;
         return `
           <button type="button" class="hw-badge ${cls}" data-matrix-open="${esc(d.id)}">
-            <span style="width:7px;height:7px;border-radius:50%;background:${color};"></span>
+            <img class="hw-mini-thumb" src="${esc(imgSrc)}" alt="" loading="lazy" />
             <span>${esc(d.name)}</span>
             <span class="region-tag" data-reg="${esc(d.region)}">${esc(d.region)}</span>
             ${d.optics ? `<span class="hw-optics-tag">${esc(d.optics)}</span>` : ""}
@@ -577,10 +592,27 @@
       toast("Discord ID (291597670764642306) をコピーしました");
     });
 
-    // Avatar click-to-zoom full illustration
+    // Avatar & Real Device Photo click-to-zoom lightbox
     const lightbox = document.getElementById("avatarLightbox");
+    const lightboxImg = document.getElementById("lightboxMainImg");
+    const lightboxCap = document.getElementById("lightboxCaption");
+    function openLightbox(src, alt, caption = "") {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || "";
+      if (lightboxCap) {
+        lightboxCap.textContent = caption;
+        lightboxCap.style.display = caption ? "block" : "none";
+      }
+      lightbox.classList.add("is-open");
+    }
     document.getElementById("avatarZoomBtn")?.addEventListener("click", () => {
-      lightbox?.classList.add("is-open");
+      openLightbox("./avatar.jpg", "どらさんのアイコン（全体）", "どらさん");
+    });
+    document.getElementById("pvDetailContent")?.addEventListener("click", (e) => {
+      const pod = e.target.closest(".silhouette-pod[data-zoom-src]");
+      if (!pod) return;
+      openLightbox(pod.getAttribute("data-zoom-src"), pod.getAttribute("data-zoom-alt"), pod.getAttribute("data-zoom-alt"));
     });
     document.getElementById("closeAvatarLightboxBtn")?.addEventListener("click", () => {
       lightbox?.classList.remove("is-open");

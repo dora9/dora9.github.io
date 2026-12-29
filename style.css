@@ -742,7 +742,7 @@ body {
 }
 
 .pickup-chip-card {
-  padding: 14px 16px;
+  padding: 14px 15px;
   border-radius: var(--r-panel);
   border: 1px solid var(--line-soft);
   background: var(--surface-card);
@@ -750,11 +750,32 @@ body {
   font-family: inherit;
   color: var(--ink-1);
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
   transition: transform 0.25s var(--spring), background-color 0.2s;
 }
 
 .pickup-chip-card:hover {
   transform: translateY(-3px);
+}
+
+.pickup-thumb {
+  width: 48px;
+  height: 62px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+  transition: transform 0.28s var(--spring);
+}
+
+.pickup-chip-card:hover .pickup-thumb {
+  transform: scale(1.08) translateY(-2px);
+}
+
+.pickup-card-body {
+  min-width: 0;
 }
 
 .pickup-era {
@@ -866,7 +887,7 @@ body {
 
 .pv-item {
   width: 100%;
-  padding: 11px 13px;
+  padding: 9px 12px;
   border-radius: var(--r-item);
   border: 1px solid transparent;
   background: transparent;
@@ -889,6 +910,21 @@ body {
   background: var(--surface-card);
   border-color: var(--line-soft);
   box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+}
+
+.pv-item-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.pv-item-thumb {
+  width: 34px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
 }
 
 .pv-item-main {
@@ -948,7 +984,7 @@ html[data-theme="dark"] .region-tag[data-reg="韓版"] {
   color: #5eead4;
 }
 
-/* Right Detail Stage (Hardware Silhouette + XMAGE/Optics Card) */
+/* Right Detail Stage (Real Device Studio Cutout + XMAGE/Optics Card) */
 .pv-detail {
   padding: 28px 32px;
   display: flex;
@@ -963,21 +999,39 @@ html[data-theme="dark"] .region-tag[data-reg="韓版"] {
 
 .detail-stage-top {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 196px 1fr;
   gap: 26px;
   align-items: center;
 }
 
-/* Morphing Hardware Silhouette Frame */
+/* Real Device Showcase Frame */
 .silhouette-pod {
-  height: 196px;
+  height: 224px;
   border-radius: var(--r-panel);
-  background: radial-gradient(circle at 50% 35%, var(--accent-soft), transparent 72%), var(--surface-subtle);
+  background: radial-gradient(circle at 50% 38%, var(--accent-soft), transparent 74%), var(--surface-subtle);
   border: 1px solid var(--line-soft);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 14px;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+}
+
+.silhouette-pod .device-real-photo {
+  max-width: 100%;
+  max-height: 194px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.26));
+  transition: transform 0.35s var(--spring);
+}
+
+.silhouette-pod:hover .device-real-photo {
+  transform: scale(1.06);
 }
 
 .silhouette-pod svg {
@@ -989,6 +1043,14 @@ html[data-theme="dark"] .region-tag[data-reg="韓版"] {
 
 .silhouette-pod:hover svg {
   transform: scale(1.04);
+}
+
+.hw-mini-thumb {
+  width: 20px;
+  height: 25px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.16));
 }
 
 .optics-pill {
@@ -1420,6 +1482,24 @@ html[data-theme="dark"] .region-tag[data-reg="韓版"] {
 }
 
 @media (max-width: 600px) {
+  .hos-statusbar {
+    padding: 10px 14px 6px;
+    gap: 8px;
+  }
+
+  .status-left,
+  .status-right {
+    gap: 7px;
+  }
+
+  .hos-ring-glyph,
+  .theme-switch-btn,
+  .mood-picker,
+  .status-clock {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
   .nearlink-badge {
     display: none;
   }

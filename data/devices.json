@@ -13,7 +13,8 @@
     "chip": "MediaTek Helio P10",
     "display": "5.2インチ FHD IPS液晶",
     "highlight": "フルメタルボディと独自UI「FREETEL UI」を備えた国産SIMフリー黎明期の象徴的1台。",
-    "note": "薄型アルミ筐体の質感と物理ホームボタン「FREETELボタン」が印象的なモデル。"
+    "note": "薄型アルミ筐体の質感と物理ホームボタン「FREETELボタン」が印象的なモデル。",
+    "image": "./images/devices/samurai-rei.webp"
   },
   {
     "id": "rog-phone-1",
@@ -29,7 +30,8 @@
     "chip": "Snapdragon 845 (2.96GHz 選別品)",
     "display": "6.0インチ FHD+ 90Hz AMOLED",
     "highlight": "超音波センサー「AirTriggers」や外付けAeroActive Coolerを備えた初代ゲーミングモンスター。",
-    "note": "側面USB-Cポートや攻めた背面デザインなど、ゲーミングスマホの礎を築いた初代機。"
+    "note": "側面USB-Cポートや攻めた背面デザインなど、ゲーミングスマホの礎を築いた初代機。",
+    "image": "./images/devices/rog-phone-1.webp"
   },
   {
     "id": "iphone-11",
@@ -45,7 +47,8 @@
     "chip": "Apple A13 Bionic",
     "display": "6.1インチ Liquid Retina HD",
     "highlight": "超広角＋広角デュアルカメラとナイトモードを初搭載したロングセラーiPhone。",
-    "note": "丸みのあるアルミフレームで握りやすく、日常使いの完成度が高かった世代。"
+    "note": "丸みのあるアルミフレームで握りやすく、日常使いの完成度が高かった世代。",
+    "image": "./images/devices/iphone-11.webp"
   },
   {
     "id": "matepad-pro-108-2021",
@@ -61,7 +64,8 @@
     "chip": "Snapdragon 870 / HarmonyOS 2",
     "display": "10.8インチ WQXGA (2560×1600) IPS",
     "highlight": "画面占有率90%の狭額縁ボディにHarman Kardonチューニングのクアッドスピーカーを搭載。",
-    "note": "日本でいち早くHarmonyOS 2の軽快なマルチウィンドウ体験に触れられたタブレット。"
+    "note": "日本でいち早くHarmonyOS 2の軽快なマルチウィンドウ体験に触れられたタブレット。",
+    "image": "./images/devices/matepad-pro-108-2021.webp"
   },
   {
     "id": "vivo-x70-pro-plus",
@@ -77,7 +81,8 @@
     "chip": "Snapdragon 888+ + vivo V1 ISP",
     "display": "6.78インチ WQHD+ 120Hz E5 LTPO AMOLED",
     "highlight": "ZEISS T*コーティング・ジンバル超広角・全4眼OIS・独自V1チップを搭載した名作カメラ機。",
-    "note": "セラミック窓（Ceramic Cloud Window）の背面デザインと夜景描写力で中華ハイエンド沼の象徴に。"
+    "note": "セラミック窓（Ceramic Cloud Window）の背面デザインと夜景描写力で中華ハイエンド沼の象徴に。",
+    "image": "./images/devices/vivo-x70-pro-plus.webp"
   },
   {
     "id": "oneplus-11",
@@ -93,7 +98,8 @@
     "chip": "Snapdragon 8 Gen 2",
     "display": "6.7インチ WQHD+ 120Hz LTPO 3.0 AMOLED",
     "highlight": "第3世代Hasselbladカメラとアラートスライダー、大型バイブモーターを備えた王道フラッグシップ。",
-    "note": "円形ステンレスカメラモジュールと軽快な動作感、触覚フィードバックの心地よさが光る1台。"
+    "note": "円形ステンレスカメラモジュールと軽快な動作感、触覚フィードバックの心地よさが光る1台。",
+    "image": "./images/devices/oneplus-11.webp"
   },
   {
     "id": "xiaomi-14-pro",
@@ -109,7 +115,8 @@
     "chip": "Snapdragon 8 Gen 3 / HyperOS",
     "display": "6.73インチ 2K 120Hz 全等深マイクロクアッドカーブ OLED",
     "highlight": "Leica Summiluxレンズ＋1024段階の無段階可変絞り（f/1.42–f/4.0）と龍晶ガラスを採用。",
-    "note": "フラットとエッジの良いとこ取りをした四辺マイクロカーブ画面の手触りが絶妙。"
+    "note": "フラットとエッジの良いとこ取りをした四辺マイクロカーブ画面の手触りが絶妙。",
+    "image": "./images/devices/xiaomi-14-pro.webp"
   },
   {
     "id": "iphone-15",
@@ -125,7 +132,8 @@
     "chip": "Apple A16 Bionic",
     "display": "6.1インチ Super Retina XDR OLED",
     "highlight": "USB-C端子・Dynamic Island・48MPメインカメラ・カラーインフューズド背面ガラスを採用。",
-    "note": "約171gの軽さとマットな背面ガラスのさらりとした質感が魅力のスタンダード機。"
+    "note": "約171gの軽さとマットな背面ガラスのさらりとした質感が魅力のスタンダード機。",
+    "image": "./images/devices/iphone-15.webp"
   },
   {
     "id": "redmi-12",
@@ -141,7 +149,8 @@
     "chip": "Snapdragon 4 Gen 2",
     "display": "6.8インチ FHD+ 90Hz ディスプレイ",
     "highlight": "エントリー価格帯ながら背面ガラス仕上げとおサイフケータイ・90Hz大画面を実現。",
-    "note": "価格からは想像できない背面ガラスのクリーンな見た目で話題になった日本向け定番機。"
+    "note": "価格からは想像できない背面ガラスのクリーンな見た目で話題になった日本向け定番機。",
+    "image": "./images/devices/redmi-12.webp"
   },
   {
     "id": "honor-200-pro",
@@ -157,7 +166,8 @@
     "chip": "Snapdragon 8s Gen 3",
     "display": "6.78インチ 1.5K 120Hz クアッドカーブ OLED",
     "highlight": "パリの名門写真館「Studio Harcourt」共同開発のAI光影ポートレートエンジンを搭載。",
-    "note": "アルクール・クラシックのモノクロ／カラーポートレート表現とMagicOSの滑らかさが個性的。"
+    "note": "アルクール・クラシックのモノクロ／カラーポートレート表現とMagicOSの滑らかさが個性的。",
+    "image": "./images/devices/honor-200-pro.webp"
   },
   {
     "id": "galaxy-s25-ultra",
@@ -173,7 +183,8 @@
     "chip": "Snapdragon 8 Elite for Galaxy",
     "display": "6.9インチ QHD+ Dynamic AMOLED 2X (反射防止Corning Gorilla Armor 2)",
     "highlight": "角を丸めた軽量チタンフレームにSペン・200MPメイン＋50MP超広角＋デュアル望遠を凝縮。",
-    "note": "画面の低反射コーティングとOne UIの完成度、韓国版ならではのシャッター仕様も快適。"
+    "note": "画面の低反射コーティングとOne UIの完成度、韓国版ならではのシャッター仕様も快適。",
+    "image": "./images/devices/galaxy-s25-ultra.webp"
   },
   {
     "id": "vivo-pad3",
@@ -189,7 +200,8 @@
     "chip": "Snapdragon 8s Gen 3 / OriginOS HD",
     "display": "12.1インチ 2.8K 144Hz (7:5 アスペクト比) LCD",
     "highlight": "紙の書籍に近い7:5比率の高精細144Hz大画面と10,000mAhバッテリー、6スピーカーを搭載。",
-    "note": "OriginOSの滑らかなアニメーションが大画面タブレットでも健在で、ブラウジングに最適。"
+    "note": "OriginOSの滑らかなアニメーションが大画面タブレットでも健在で、ブラウジングに最適。",
+    "image": "./images/devices/vivo-pad3.webp"
   },
   {
     "id": "aquos-r6",
@@ -205,7 +217,8 @@
     "chip": "Snapdragon 888",
     "display": "6.6インチ WUXGA+ 1–240Hz Pro IGZO OLED",
     "highlight": "Leica監修ズミクロンレンズ＆1インチ大型センサーを単眼で搭載した挑戦的カメラフォン。",
-    "note": "1インチセンサー単眼という潔い設計と大型3D超音波指紋センサー「Qualcomm 3D Sonic Max」が唯一無二。"
+    "note": "1インチセンサー単眼という潔い設計と大型3D超音波指紋センサー「Qualcomm 3D Sonic Max」が唯一無二。",
+    "image": "./images/devices/aquos-r6.webp"
   },
   {
     "id": "moto-g52j",
@@ -221,7 +234,8 @@
     "chip": "Snapdragon 695 5G",
     "display": "6.8インチ FHD+ 120Hz IPS液晶",
     "highlight": "モトローラ初の日本専売設計モデルとしてIP68防水防塵とおサイフケータイにフル対応。",
-    "note": "ピュアAndroidに近いスッキリしたUIとモトローラ独自のジェスチャー操作が使いやすい1台。"
+    "note": "ピュアAndroidに近いスッキリしたUIとモトローラ独自のジェスチャー操作が使いやすい1台。",
+    "image": "./images/devices/moto-g52j.webp"
   },
   {
     "id": "huawei-p40-pro",
@@ -237,7 +251,8 @@
     "chip": "Kirin 990 5G",
     "display": "6.58インチ 90Hz クアッドカーブ Overflow OLED",
     "highlight": "水面が盛り上がったような四辺曲面ディスプレイと1/1.28型RYYBセンサーLeicaカメラを搭載。",
-    "note": "手の中で溶けるようなOverflowガラスの造形美と暗所撮影性能が時代を先取りしていた名機。"
+    "note": "手の中で溶けるようなOverflowガラスの造形美と暗所撮影性能が時代を先取りしていた名機。",
+    "image": "./images/devices/huawei-p40-pro.webp"
   },
   {
     "id": "xperia-10-ii",
@@ -253,7 +268,8 @@
     "chip": "Snapdragon 665",
     "display": "6.0インチ FHD+ 21:9 有機ELディスプレイ",
     "highlight": "21:9ワイド有機ELと超広角・広角・望遠の3眼カメラを約151gの軽量防水ボディに凝縮。",
-    "note": "横幅69mmのスリムさと151gの圧倒的な軽さで、片手操作の快適さが際立っていたXperia。"
+    "note": "横幅69mmのスリムさと151gの圧倒的な軽さで、片手操作の快適さが際立っていたXperia。",
+    "image": "./images/devices/xperia-10-ii.webp"
   },
   {
     "id": "huawei-mate-40-pro",
@@ -269,7 +285,8 @@
     "chip": "Kirin 9000 5G",
     "display": "6.76インチ 90Hz 88°ホライゾンディスプレイ OLED",
     "highlight": "5nm世代Kirin 9000と象徴的な「Space Ring（星環）」カメラデザインを採用した伝説的Mate。",
-    "note": "後のHarmonyOSデザインにも通じるシンメトリーな星環リングと圧倒的なビルドクオリティの傑作。"
+    "note": "後のHarmonyOSデザインにも通じるシンメトリーな星環リングと圧倒的なビルドクオリティの傑作。",
+    "image": "./images/devices/huawei-mate-40-pro.webp"
   },
   {
     "id": "huawei-mate-70-air",
@@ -285,7 +302,8 @@
     "chip": "Kirin 9020 / HarmonyOS",
     "display": "7.0インチ 120Hz 大画面 OLED",
     "highlight": "厚さわずか6.6mmの超薄型ボディに7インチ大画面と6,500mAhシリコンカーボンバッテリーを両立。",
-    "note": "7インチ級の迫力と6.6mmの薄さ、さらに大容量電池まで詰め込んだHUAWEIの実装技術が光る1台。"
+    "note": "7インチ級の迫力と6.6mmの薄さ、さらに大容量電池まで詰め込んだHUAWEIの実装技術が光る1台。",
+    "image": "./images/devices/huawei-mate-70-air.webp"
   },
   {
     "id": "freebuds-pro-4",
@@ -301,7 +319,8 @@
     "chip": "Kirin A2 / HUAWEI SOUND",
     "display": "デュアルドライバー (11mmダイナミック＋平面振動板)",
     "highlight": "「HUAWEI SOUND」ブランドを初冠したフラッグシップTWS。騒音下でもクリアなAI通話ノイキャンを搭載。",
-    "note": "弦楽器のモチーフをあしらったセラミック調デザインと、繊細な高域表現が魅力のイヤホン。"
+    "note": "弦楽器のモチーフをあしらったセラミック調デザインと、繊細な高域表現が魅力のイヤホン。",
+    "image": "./images/devices/freebuds-pro-4.webp"
   },
   {
     "id": "galaxy-z-flip4",
@@ -317,7 +336,8 @@
     "chip": "Snapdragon 8+ Gen 1",
     "display": "6.7インチ FHD+ 120Hz Dynamic AMOLED 2X + 1.9インチカバー画面",
     "highlight": "折りたたむと手のひらに収まる縦折りクラムシェル。角度を自在に保てるフレックスモード対応。",
-    "note": "ポケットにすっと収まるサイズ感と、机に置いてそのまま撮れる縦折りならではの体験が新鮮。"
+    "note": "ポケットにすっと収まるサイズ感と、机に置いてそのまま撮れる縦折りならではの体験が新鮮。",
+    "image": "./images/devices/galaxy-z-flip4.webp"
   },
   {
     "id": "vivo-x-fold5",
@@ -333,7 +353,8 @@
     "chip": "Snapdragon 8 Gen 3",
     "display": "8.03インチ 120Hz LTPO 内側画面 + 6.53インチ 外側画面",
     "highlight": "約217g・展開時4.3mmの超薄型軽量筐体に6,000mAh BlueVoltバッテリーとZEISSトリプルカメラを搭載。",
-    "note": "ストレート機のハイエンドと変わらない重さで横折り大画面とZEISS望遠を持ち歩ける快適さ。"
+    "note": "ストレート機のハイエンドと変わらない重さで横折り大画面とZEISS望遠を持ち歩ける快適さ。",
+    "image": "./images/devices/vivo-x-fold5.webp"
   },
   {
     "id": "iphone-16",
@@ -349,7 +370,8 @@
     "chip": "Apple A18",
     "display": "6.1インチ Super Retina XDR OLED",
     "highlight": "A18チップに加え、アクションボタンと感圧・スライド対応「カメラコントロール」を新搭載。",
-    "note": "空間写真・ビデオ撮影に対応した縦並びカメラデザインと軽快なパフォーマンスが好バランス。"
+    "note": "空間写真・ビデオ撮影に対応した縦並びカメラデザインと軽快なパフォーマンスが好バランス。",
+    "image": "./images/devices/iphone-16.webp"
   },
   {
     "id": "xperia-5-iv",
@@ -365,7 +387,8 @@
     "chip": "Snapdragon 8 Gen 1",
     "display": "6.1インチ FHD+ 120Hz 21:9 HDR 有機EL",
     "highlight": "横幅67mmのコンパクト筐体に5,000mAh電池・ワイヤレス充電・全画角リアルタイム瞳AFを搭載。",
-    "note": "フラットなマットガラス筐体と物理シャッターボタン、イヤホンジャックまで揃った凝縮Xperia。"
+    "note": "フラットなマットガラス筐体と物理シャッターボタン、イヤホンジャックまで揃った凝縮Xperia。",
+    "image": "./images/devices/xperia-5-iv.webp"
   },
   {
     "id": "huawei-mate-80-pro",
@@ -381,7 +404,8 @@
     "chip": "Kirin 9030 / HarmonyOS 7 対応",
     "display": "超高輝度 2層LTPO OLED / 第2世代 Kunlun Glass",
     "highlight": "第2世代紅楓（Maple Leaf）原色イメージング・可変絞りRYYBカメラ・NearLink対応の純正鴻蒙フラッグシップ。",
-    "note": "HarmonyOS 7の沉浸光感UIとNearLink連携をフルに味わえる、現在の鴻蒙エコシステムの中核モデル。"
+    "note": "HarmonyOS 7の沉浸光感UIとNearLink連携をフルに味わえる、現在の鴻蒙エコシステムの中核モデル。",
+    "image": "./images/devices/huawei-mate-80-pro.webp"
   },
   {
     "id": "freebuds-pro-5",
@@ -397,7 +421,8 @@
     "chip": "NearLink Audio (星閃オーディオ) 対応チップ",
     "display": "次世代デュアルドライバー＋ルームオーディオ機能",
     "highlight": "次世代近距離無線「NearLink Audio（星閃）」によるロスレス・超低遅延伝送に対応した最新TWS。",
-    "note": "Mate 80シリーズとのNearLink接続による圧倒的な音の密度と空間オーディオ進化を体感できる1台。"
+    "note": "Mate 80シリーズとのNearLink接続による圧倒的な音の密度と空間オーディオ進化を体感できる1台。",
+    "image": "./images/devices/freebuds-pro-5.webp"
   },
   {
     "id": "xiaomi-17-ultra",
@@ -413,7 +438,8 @@
     "chip": "Snapdragon 8 Elite Gen 5",
     "display": "6.9インチ 2K 120Hz 超高輝度 LTPO AMOLED",
     "highlight": "Leica 1インチLOFIC超高ダイナミックメイン＋2億画素 75–100mm 可変式連続光学ズーム望遠を搭載。",
-    "note": "75〜100mmを光学的に連続ズームできる2億画素ライカ望遠がスマホカメラの常識を塗り替えた1台。"
+    "note": "75〜100mmを光学的に連続ズームできる2億画素ライカ望遠がスマホカメラの常識を塗り替えた1台。",
+    "image": "./images/devices/xiaomi-17-ultra.webp"
   },
   {
     "id": "oppo-find-x9",
@@ -429,7 +455,8 @@
     "chip": "MediaTek Dimensity 9500 / ColorOS",
     "display": "120Hz 高輝度フラット AMOLED",
     "highlight": "Hasselbladマスターカメラシステムと驚異の7,025mAh大容量バッテリー、IP68/IP69防水防塵を凝縮。",
-    "note": "コンパクトで扱いやすいサイズ感に7,000mAh超のスタミナとハッセルブラッドの色味を両立。"
+    "note": "コンパクトで扱いやすいサイズ感に7,000mAh超のスタミナとハッセルブラッドの色味を両立。",
+    "image": "./images/devices/oppo-find-x9.webp"
   },
   {
     "id": "vivo-x-fold6",
@@ -445,6 +472,7 @@
     "chip": "次世代 Snapdragon 8 フラッグシップ / OriginOS",
     "display": "大画面 LTPO 内側折りたたみ AMOLED + 高精細カバー画面",
     "highlight": "折りたたみながら2億画素ZEISSカメラを搭載し、200mm外付けテレコンバーター装着にも対応。",
-    "note": "「折りたたみはカメラが妥協点」という定説を覆す2億画素＋テレコン対応の最新フォルダブル。"
+    "note": "「折りたたみはカメラが妥協点」という定説を覆す2億画素＋テレコン対応の最新フォルダブル。",
+    "image": "./images/devices/vivo-x-fold6.webp"
   }
 ]

@@ -161,24 +161,36 @@
         </div>
         <div class="pickup-scroll">
           <button type="button" class="pickup-chip-card" data-pick-id="samurai-rei">
-            <div class="pickup-era">2016 ・ 国産SIMフリー</div>
-            <div class="pickup-model">SAMURAI 麗</div>
-            <div class="pickup-caption">フルメタル筐体の原点</div>
+            <img class="pickup-thumb" src="./images/devices/samurai-rei.webp" alt="SAMURAI 麗" loading="lazy" />
+            <div class="pickup-card-body">
+              <div class="pickup-era">2016 ・ 国産SIMフリー</div>
+              <div class="pickup-model">SAMURAI 麗</div>
+              <div class="pickup-caption">フルメタル筐体の原点</div>
+            </div>
           </button>
           <button type="button" class="pickup-chip-card" data-pick-id="huawei-mate-40-pro">
-            <div class="pickup-era">2020 ・ 星環デザイン</div>
-            <div class="pickup-model">HUAWEI Mate 40 Pro</div>
-            <div class="pickup-caption">Kirin 9000 &amp; Space Ring</div>
+            <img class="pickup-thumb" src="./images/devices/huawei-mate-40-pro.webp" alt="HUAWEI Mate 40 Pro" loading="lazy" />
+            <div class="pickup-card-body">
+              <div class="pickup-era">2020 ・ 星環デザイン</div>
+              <div class="pickup-model">HUAWEI Mate 40 Pro</div>
+              <div class="pickup-caption">Kirin 9000 &amp; Space Ring</div>
+            </div>
           </button>
           <button type="button" class="pickup-chip-card" data-pick-id="huawei-mate-80-pro">
-            <div class="pickup-era">2025 ・ 純正鴻蒙フラッグシップ</div>
-            <div class="pickup-model">HUAWEI Mate 80 Pro</div>
-            <div class="pickup-caption">紅楓原色カメラ &amp; NearLink</div>
+            <img class="pickup-thumb" src="./images/devices/huawei-mate-80-pro.webp" alt="HUAWEI Mate 80 Pro" loading="lazy" />
+            <div class="pickup-card-body">
+              <div class="pickup-era">2025 ・ 純正鴻蒙フラッグシップ</div>
+              <div class="pickup-model">HUAWEI Mate 80 Pro</div>
+              <div class="pickup-caption">紅楓原色カメラ &amp; NearLink</div>
+            </div>
           </button>
           <button type="button" class="pickup-chip-card" data-pick-id="vivo-x-fold6">
-            <div class="pickup-era">2026 ・ 2億画素フォルダブル</div>
-            <div class="pickup-model">vivo X Fold6</div>
-            <div class="pickup-caption">ZEISS 200MP &amp; 外付けテレコン</div>
+            <img class="pickup-thumb" src="./images/devices/vivo-x-fold6.webp" alt="vivo X Fold6" loading="lazy" />
+            <div class="pickup-card-body">
+              <div class="pickup-era">2026 ・ 2億画素フォルダブル</div>
+              <div class="pickup-model">vivo X Fold6</div>
+              <div class="pickup-caption">ZEISS 200MP &amp; 外付けテレコン</div>
+            </div>
           </button>
         </div>
       </div>
@@ -342,10 +354,11 @@
     </nav>
   </div>
 
-  <!-- Avatar Full-View Lightbox -->
-  <div id="avatarLightbox" class="avatar-lightbox" role="dialog" aria-modal="true" aria-label="アイコン拡大表示">
+  <!-- Avatar & Device Photo Full-View Lightbox -->
+  <div id="avatarLightbox" class="avatar-lightbox" role="dialog" aria-modal="true" aria-label="画像拡大表示">
     <div class="avatar-lightbox-card">
-      <img src="./avatar.jpg" alt="どらさんのアイコン（全体）" />
+      <img id="lightboxMainImg" src="./avatar.jpg" alt="どらさんのアイコン（全体）" />
+      <div id="lightboxCaption" style="font-size:13px;font-weight:700;color:var(--ink-2);"></div>
       <button type="button" id="closeAvatarLightboxBtn" class="hos-btn">閉じる ✕</button>
     </div>
   </div>
